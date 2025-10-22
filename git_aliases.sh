@@ -15,6 +15,10 @@ alias gcom='echo git checkout master;git checkout master'
 # Cherry Pick
 alias gcp='echo git cherry-pick;git cherry-pick'
 
+# Clean (ignored files/dirs, preserves .env files)
+alias gcleandry='echo git clean -ndX -e .env -e ".env*.local";git clean -ndX -e .env -e ".env*.local"'
+alias gclean='echo git clean -fdX -e .env -e ".env*.local";git clean -fdX -e .env -e ".env*.local"'
+
 # Commit
 alias gca='echo git commit --amend;git commit --amend'
 alias gcan='echo git commit --amend --no-edit;git commit --amend --no-edit'
@@ -106,8 +110,13 @@ function gro(){
   git rebase --onto $1 $2
 }
 
+# Git commit with message
+function gcm(){
+  git commit -m "$1"
+}
+
 # Append issue reference to Git commit message
-gcm() {
+gcmm() {
   if [[ $# -ne 1 ]]; then
     # display usage
     echo "Usage: gcm \"Commit Msg\""
@@ -131,11 +140,6 @@ gcm() {
       git commit -m "$issue_reference $1"
     fi
   fi
-}
-
-# Git commit with message
-function gcmm(){
-  git commit -m "$1"
 }
 
 # Git fetch and checkout a branch
